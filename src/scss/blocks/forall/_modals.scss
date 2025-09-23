@@ -10,7 +10,7 @@
     border: 2px solid var(--64D370);
     background: var(--F5FAFF);
     overflow: hidden;
-    z-index: 4;
+    z-index: 5;
 
     &-title {
         position: relative;
@@ -79,13 +79,14 @@
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
-    z-index: 3;
+    z-index: 5;
 
     &_form {
         display: grid;
         grid-template-columns: repeat(2, 580px);
         margin-top: 40px;
         gap: 20px;
+        padding: 5px;
     }
 
     &_leftbox,
@@ -298,6 +299,18 @@
     }
 
     @media screen and (max-width: 576px) {
+        &_form {
+            padding-bottom: 70px;
+            max-height: 80vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: transparent transparent;
+        }
+
+        &_btn {
+            padding: 15px 0;
+            width: 100%;
+        }
         &__top {
             gap: 50px;
         }
@@ -312,6 +325,7 @@
         }
     }
 }
+
 // окно "Спасибо за заказ!"
 .modalthanks {
     position: fixed;
@@ -325,7 +339,7 @@
     border-radius: 20px;
     text-align: center;
     font-size: 24px;
-    z-index: 3;
+    z-index: 5;
 
     span {
         display: block;
@@ -343,10 +357,342 @@
         width: 250px;
         height: 200px;
         font-size: 20px;
+
         a {
             margin: 30px auto 0 auto;
             font-size: 18px;
             display: table;
         }
+    }
+}
+
+// страница заказа на Gastro Shop
+.modalshoporder {
+    position: fixed;
+    width: 100%;
+    max-height: 100vh;
+    overflow-y: auto;
+    top: 0;
+    padding-top: 200px;
+    padding-bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+
+    &__close {
+        display: flex;
+        justify-content: flex-end;
+        margin: 30px 0 0 15px;
+
+        &-box,
+        &-box2 {
+            width: 30px;
+            height: 30px;
+            @include close(30px, var(--F5FAFF));
+            cursor: pointer;
+        }
+    }
+
+    &__items {
+        margin-top: 53px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px 20px;
+    }
+
+    &__item {
+        padding: 25px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-radius: 30px;
+        background: rgba(245, 250, 255, 0.7);
+
+        &-name {
+            font-family: Comfortaa;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        &-btn {
+            width: 30px;
+            height: 30px;
+            background: var(--DEE6EE);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 400;
+            cursor: pointer;
+
+            &:hover {
+                background: var(--565656);
+                color: var(--F5FAFF);
+            }
+        }
+
+        &-result {
+            flex: 1;
+            text-align: right;
+        }
+        
+        &-active {
+            position: relative;
+            background: var(--F5FAFF);
+
+            .modalshoporder__footer {
+                color: var(--64D370);
+            }
+
+            ::before {
+                content: "";
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: var(--64D370);
+                box-shadow: 0px 0px 5px 0px var(--64D370);
+                position: absolute;
+                top: -7px;
+                left: -7px;
+            }
+        }
+    }
+
+    &__footer {
+        display: flex;
+        gap: 13px;
+        margin-top: 18px;
+        align-items: center;
+        font-family: Montserrat;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    &__panel {
+        margin-top: 50px;
+        display: grid;
+        grid-template-columns: auto auto 1fr;
+        gap: 15px 30px;
+        align-items: center;
+
+        &-btn {
+            display: flex;
+            align-items: center;
+            @include box-green;
+            padding: 14px 70px;
+            font-family: Comfortaa;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+
+            &_notactive {
+                background: var(--565656);
+                cursor: default;
+            }
+        }
+
+        &-info {
+            padding: 20px 40px;
+            font-family: Montserrat;
+            font-size: 20px;
+            font-weight: 700;
+            border: 3px solid var(--F5FAFF);
+            border-radius: 190px;
+            box-shadow: 0px 0px 20px 0px rgba(245, 250, 255, 1);
+            color: var(--F5FAFF);
+            width: contents;
+        }
+        &-war {
+            padding-left: 20px;
+            color: rgb(245, 250, 255);
+            font-size: 18px;
+        }
+
+    }
+
+    &__phone {
+        background: transparent;
+        color: var(--F5FAFF);
+        font-family: Comfortaa;
+        font-size: 22px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+
+        span {
+            padding: 4px 11px;
+            border-bottom: 3px solid var(--F5FAFF);
+        }
+    }
+
+    @media screen and (max-width: 1024px) {
+        .modalshoporder {
+            &__items {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+            &__panel {
+                &-btn {
+                    padding: 10px 70px;
+                }
+
+                &-info {
+                    padding: 15px 40px;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .modalshoporder {
+            &__item {
+                &-name {
+                    font-size: 14px;
+                }
+            }
+
+            &__footer {
+                margin-top: 15px;
+                font-size: 18px;
+            }
+        }
+    }
+
+    @media screen and (max-width: 576px) {
+        .modalshoporder {
+            &__items {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            &__item {
+                width: 80%;
+                margin: 0 auto;
+            }
+
+            &__panel {
+                grid-template-columns: auto;
+                gap: 20px;
+
+                &-btn {
+                    padding: 15px 55px;
+                    justify-content: center;
+                    width: fit-content;
+                    margin: 0 auto;
+                }
+
+                &-info {
+                    grid-row-start: 1;
+                    padding: 20px 40px;
+                    justify-content: center;
+                    width: fit-content;
+                    margin: 0 auto;
+                }
+            }
+
+            &__phone {
+                margin: 0;
+            }
+        }
+    }
+
+    @media screen and (max-width: 360px) {
+        .modalshoporder {
+            &__item {
+                width: 100%;
+
+                &-name {
+                    font-size: 10px;
+                }
+            }
+        }
+    }
+}
+
+// заказ по телефону на Gastro Shop
+.modalshopphone {
+    position: fixed;
+    top: calc((100vh - 400px) / 2);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    max-width: calc(100% - 20px);
+
+    &__form {
+        width: 520px;
+        height: 415px;
+        @include box-white;
+        border-radius: 30px;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+
+        label {
+            margin-top: 0;
+        }
+    }
+
+    &__wrapper {
+        display: flex;
+        width: 100%;
+    }
+
+    @media screen and (max-width: 576px) {
+        .modalshopphone {
+            &__wrapper {
+                flex-direction: column;
+
+                label {
+                    font-size: 16px;
+                }
+
+                #input-name,
+                #input-phone {
+                    font-size: 14px;
+                }
+
+                .order__conditions {
+                    font-size: 12px;
+
+                    .terms {
+                        white-space: normal;
+                    }
+                }
+            }
+
+            &__form {
+                order: 2;
+                width: 100%;
+                margin-top: 20px;
+                padding: 30px 20px;
+            }
+
+            &__btn {
+                min-width: auto;
+                padding: 13px 70px;
+            }
+        }
+
+        .modalshoporder__close {
+            margin: 0 0 0 auto;
+            order: 1;
+        }
+    }
+}
+
+.shopmain {
+
+    .modalorder_email,
+    .modalorder_leftbox .modalorder_combo,
+    .modalorder_rightbox .modalorder_combo:nth-child(2),
+    .modalorder_rightbox .modalorder_combo:nth-child(4),
+    .modalorder_wishes,
+    .order__test {
+        display: none;
     }
 }

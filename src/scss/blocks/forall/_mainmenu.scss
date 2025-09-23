@@ -348,8 +348,11 @@
             z-index: 2;
         }
         &__hamburger {
-            z-index: 4;
+            z-index: 3;
             display: flex;
+            &-visible {
+                z-index: 5;
+            }
         }
 
         &__body {
@@ -361,7 +364,7 @@
             border-radius: 0px 0px 50px 50px;
             transition: all 1s;
             background-color: var(--F5FAFF);
-            z-index: 3;
+            z-index: 4;
         }
 
         &__list {

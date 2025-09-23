@@ -3,8 +3,6 @@ import { setLang } from './parts/setLanguage';
 import { choiceDiets } from './parts/diets';
 import { putOrder, accordion } from './parts/order';
 
-// import data from './json/diets.json' assert { type: 'json' };
-
 document.addEventListener("DOMContentLoaded", () => {
   // ОБЩИЙ БЛОК ДЛЯ ВСЕХ СТРАНИЦ ==============================================================================
   // const page = window.location.pathname; // какая страница сейчас загружается
@@ -36,11 +34,14 @@ document.addEventListener("DOMContentLoaded", () => {
   // подсвечивается в зависимости от открытой страницы
   if (page == 'about') mainMenu[3].classList.add('mainmenu__list_item-active')
   else if (page == 'index') mainMenu[0].classList.add('mainmenu__list_item-active')
-  else if (page == 'blog' || page == 'blogpage') mainMenu[4].classList.add('mainmenu__list_item-active');
+  else if (page == 'blog' || page == 'blogpage') mainMenu[4].classList.add('mainmenu__list_item-active')
+  else if (page == 'shop' || page == 'shoppage') mainMenu[2].classList.add('mainmenu__list_item-active')
+  else if (page == 'business') mainMenu[1].classList.add('mainmenu__list_item-active');
   // ============================================================================================
 
   //// гамбургер-меню
-  document.querySelector('.mainmenu__hamburger').addEventListener('click', () => {
+  const hamburherCircle = document.querySelector('.mainmenu__hamburger');
+  hamburherCircle.addEventListener('click', () => {
     overlay.classList.toggle('not-visible');
     overlay.classList.toggle('is-visible');
     mainmenu__body.style.top ? mainmenu__body.removeAttribute('style') : mainmenu__body.style.top = '0px';
@@ -54,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       hamburger.classList.add('mainmenu__hamburger-active');
     }
+    hamburherCircle.classList.toggle('mainmenu__hamburger-visible');
   });
   // ============================================================================================
 
@@ -90,8 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // ============================================================================================
 
   //// левое меню
-  // choiceDiets(2,5);
-  // console.log(sessionStorage.getItem('targetDiet'));
   leftMenu.forEach((it, i) => {
     it.addEventListener('click', () => {
       if (page != 'index') {
@@ -99,13 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = 'index.html';
       } else {
         choiceDiets(dietsArray[i]);
-        // const numButton = Number(sessionStorage.getItem('targetDiet'));
-        // console.log(numButton);
-        // if (numButton) {
-        //   leftMenu[numButton].click();
-        //   choiceDiets(dietsArray[numButton]);
-        //   sessionStorage.removeItem('targetDiet');
-        // }
       }
     });
 
@@ -178,6 +171,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page == 'blogpage') {
     import('/src/js/parts/blog.js').then(({ setInterest }) => {
       setInterest();
+    });
+  }
+
+  // Выбор количества конфет на shoppage =======================================================
+
+  if (page == 'shoppage') {
+    import('/src/js/parts/shop.js').then(({ itemCount }) => {
+      itemCount();
     });
   }
 });

@@ -1,0 +1,162 @@
+@use '/src/scss/base/mixins' as *;
+
+.shopmain {
+    position: relative;
+    padding-top: 50px;
+    overflow: hidden;
+
+    .shopring1 {
+        @include ring(rgba(100, 211, 112, 0.5), 520px, 30px, 1395px, auto, 1435px);
+        top: unset;
+        bottom: -120px;
+    }
+
+    .shopring2 {
+        @include ring(rgba(100, 211, 112, 0.5), 345px, 30px, auto, 1450px, 1435px);
+        top: unset;
+        bottom: -180px;
+    }
+}
+
+.shop {
+    padding: 0 50px;
+
+    &__wrapper {
+        margin-top: 230px;
+        display: flex;
+        gap: 20px;
+    }
+
+    &__item {
+        width: calc(50% - 10px);
+
+        img {
+            width: 100%;
+            scale: 1.2;
+        }
+
+        &-notactive {
+            .blog__link {
+                color: var(--B5C2CE);
+                border: 1px solid var(--B5C2CE);
+                cursor: default;
+            }
+
+            .blog__arrow span {
+                background: var(--B5C2CE);
+            }
+
+            .shop__img::after {
+                content: 'Скоро!';
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 233px;
+                height: 55px;
+                background: var(--64D370);
+                position: absolute;
+                top: 32px;
+                right: -60px;
+                color: rgba(245, 250, 255, 1);
+                font-family: Comfortaa;
+                font-size: 25px;
+                font-weight: 700;
+                transform: rotate(45.00deg);
+            }
+        }
+    }
+
+    &__img {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 30px;
+    }
+
+    &__footer {
+        margin-top: 20px;
+        padding: 0 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: Comfortaa;
+        font-size: 20px;
+        font-weight: 700;
+    }
+}
+
+@media screen and (max-width: 12536px) {
+    .shop {
+        &__wrapper {
+            margin-top: 180px;
+        }
+    }
+}
+
+@media screen and (max-width: 1280px) {
+    .shop {
+        &__wrapper {
+            margin-top: 100px;
+        }
+
+        &__footer {
+            font-size: 16px;
+            padding: 0 20px;
+        }
+    }
+
+    .container {
+        width: auto;
+        padding: 0 8%;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .shop {
+        &__wrapper {
+            margin-top: 70px;
+        }
+
+        &__footer {
+            font-size: 12px;
+            padding: 0 20px;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .shop {
+
+        &__footer {
+            font-size: 10px;
+        }
+
+        .blog__link {
+            font-size: 8px;
+            padding: 6px 9px;
+        }
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .shop {
+        padding: 0 20px;
+
+        &__wrapper {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        &__item {
+            width: 100%;
+        }
+
+        &__footer {
+            font-size: 12px;
+        }
+
+        .container {
+            padding: initial;
+        }
+    }
+}

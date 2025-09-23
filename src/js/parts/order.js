@@ -36,9 +36,9 @@ function putOrder() {
         modelWin.classList.toggle('not-display');
         modelWin.classList.toggle('is-display');
     });
-    // клик на коестике (закрытие формы)
+    // клик на кpестике (закрытие формы)
     orderClose.addEventListener('click', () => {
-        closeOrder();
+        if (document.body.dataset.page == 'index')  closeOrder();
     });
 
     // comboBox-ы
@@ -110,7 +110,8 @@ function putOrder() {
         input_phone_input = input_phone.querySelector('input'),
         input_condition_input = input_condition.querySelector('input');
 
-    order_btn.addEventListener('click', (e) => {
+        if (order_btn) {
+            order_btn.addEventListener('click', (e) => {
         // input_name.classList.toggle('input-error');
         e.preventDefault();
         if (!input_name_input.validity.valid) {
@@ -133,6 +134,8 @@ function putOrder() {
         })
         // input_name.classList.toggle('input-error', input_name.validity.valid);
     });
+        }
+        
 }
 
 function accordion() {
@@ -149,6 +152,7 @@ function accordion() {
             point = i;
         })
     });
+
     // если клик был по order вне аккордеона (order__rightbox), то аккордеон сворачивается
     document.querySelector('.order').addEventListener('click', (e) => {
         if (!order__rightbox.contains(e.target))

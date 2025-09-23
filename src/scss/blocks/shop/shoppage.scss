@@ -1,0 +1,242 @@
+// .overlay {
+//     z-index: 4;
+// }
+.shoppage {
+    &__descr {
+        .container {
+            padding: 0 10% 0 10%;
+        }
+
+        margin-top: 20px;
+        padding: 50px 0 83px 0;
+        box-shadow: inset 0px 0px 30px 0px rgba(86, 86, 86, 0.25);
+        background: rgba(2, 2, 2, 0.7);
+        color: rgba(245, 250, 255, 1);
+        font-family: Comfortaa;
+        font-size: 18px;
+        font-weight: 700;
+        text-align: center;
+
+        span {
+            font-size: 25px;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .mt30 {
+            margin-top: 30px;
+        }
+    }
+
+    .blogpage__link {
+        justify-self: end;
+    }
+
+    &__wrapper {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 30px;
+        width: 100%;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: calc(50% - 15px);
+        font-family: Montserrat;
+        font-size: 14px;
+    }
+
+    &__img {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-height: 300px;
+        border-radius: 30px;
+        box-shadow: 0px 0px 20px 0px rgba(86, 86, 86, 0.5);
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            object-fit: cover;
+        }
+
+        &-scale {
+            scale: 0.8;
+        }
+    }
+
+    &__name {
+        font-family: Comfortaa;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    &__content {
+        margin-top: 20px;
+        height: 90px;
+        overflow: hidden;
+        overflow-y: scroll;
+        line-height: 133%;
+    }
+
+    &__composition {
+        margin-top: 10px;
+        font-family: Comfortaa;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    &__cost {
+        display: none;
+    }
+
+    &__footer {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+
+        &-btn {
+            width: 30px;
+            height: 30px;
+            background: var(--DEE6EE);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 400;
+            cursor: pointer;
+
+            &:hover {
+                background: var(--565656);
+                color: var(--F5FAFF);
+            }
+        }
+
+        &-result,
+        &-count {
+            color: var(--64D370);
+            font-family: Montserrat;
+            font-weight: 700;
+        }
+
+        &-result {
+            margin-left: 20px;
+        }
+    }
+}
+// скопировано с order состояние ошибки на input
+.input-error {
+    label {
+        color: var(--F35353);
+    }
+
+    &::before {
+        background: var(--F35353);
+    }
+
+    span {
+        opacity: 1;
+    }
+
+    .order__radio {
+        background: red;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .shoppage {
+        &__item img {
+            max-height: 200px;
+        }
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .shoppage {
+        &__descr {
+            padding: 30px 0 50px 0;
+            font-size: 12px;
+
+            span {
+                font-size: 20px;
+            }
+
+            .mt30 {
+                margin-top: 20px;
+            }
+        }
+
+        &__item img {
+            max-height: 120px;
+        }
+
+        &__name,
+        &__composition {
+            font-size: 10px;
+        }
+
+        &__content {
+            font-size: 8px;
+        }
+
+        &__footer {
+            font-size: 12px;
+
+            &-btn {
+                width: 15px;
+                height: 15px;
+            }
+
+            &-result {
+                margin-left: 0;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .shoppage {
+        &__descr {
+            padding: 30px 0;
+            font-size: 10px;
+
+            span {
+                font-size: 18px;
+            }
+
+            .mt30 {
+                margin-top: 10px;
+            }
+        }
+
+        .blogpage__return {
+            grid-template-columns: repeat(2, auto) 1fr;
+        }
+
+        &__item {
+            width: 100%;
+            gap: 10px;
+        }
+
+        &__img {
+            width: auto;
+            height: 180px;
+        }
+
+        &__content {
+            margin-top: 0;
+            height: auto;
+            overflow-y: unset;
+        }
+    }
+}
